@@ -1,107 +1,100 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+"use client"
 
-const Signup = () => {
+import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 
-  const navigate = useNavigate();
+const API_BASE_URL = "http://localhost:8080"
 
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    role: "USER"
-  });
+export default function Signup() {
 
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
-    });
-  };
+  const navigate = useNavigate()
+
+  const [name, setName] = useState("")
+  const [role, setRole] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState(null)
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
 
-    const response = await fetch("http://localhost:8080/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(form)
-    });
+    e.preventDefault()
+    setIsLoading(true)
+    setError(null)
 
-    const data = await response.text();
+    try {
 
-    if (data === "Registered") {
+      const formData = new FormData()
+      formData.append("name", name)
+      formData.append("role", role)
 
-      // store user info
-      localStorage.setItem("username", form.name);
-      localStorage.setItem("role", form.role);
+      const response = await fetch(`${API_BASE_URL}/register`, {
+        method: "POST",
+        body: formData,
+        credentials: "include"
+      })
 
-      // redirect based on role
-      if (form.role === "BROKER") {
-        navigate("/seller-home");
+      const result = await response.text()
+
+      if (response.ok) {
+
+        if (result === "Registered") {
+          navigate("/signup-success")
+        } else {
+          setError(result)
+        }
+
       } else {
-        navigate("/buyer-home");
+        setError("Registration failed")
       }
 
-    } else {
-      alert(data);
+    } catch {
+      setError("Server connection error")
     }
-  };
+
+    setIsLoading(false)
+  }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-200">
 
-      <div className="bg-white shadow-xl rounded-lg p-10 w-[420px]">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-100 via-white to-pink-100">
 
-        <h2 className="text-3xl font-semibold text-center mb-6">
+      <div className="bg-white/70 backdrop-blur-xl shadow-2xl rounded-2xl p-10 w-[420px] hover:shadow-[0_20px_60px_rgba(0,0,0,0.15)] transition">
+
+        <h2 className="text-4xl font-bold text-center mb-6">
           <span className="text-violet-700">Create</span> Account
         </h2>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
 
           <input
             type="text"
-            name="name"
             placeholder="Full Name"
             required
-            onChange={handleChange}
-            className="border border-gray-300 rounded-lg px-4 h-12 focus:border-violet-700 outline-none"
-          />
-
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            required
-            onChange={handleChange}
-            className="border border-gray-300 rounded-lg px-4 h-12 focus:border-violet-700 outline-none"
-          />
-
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            required
-            onChange={handleChange}
-            className="border border-gray-300 rounded-lg px-4 h-12 focus:border-violet-700 outline-none"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="border rounded-xl px-4 h-12 focus:ring-2 focus:ring-violet-400 outline-none"
           />
 
           <select
-            name="role"
-            onChange={handleChange}
-            className="border border-gray-300 rounded-lg px-4 h-12 focus:border-violet-700 outline-none"
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+            required
+            className="border rounded-xl px-4 h-12 focus:ring-2 focus:ring-violet-400 outline-none"
           >
-            <option value="USER">Buyer</option>
-            <option value="BROKER">Seller</option>
+            <option value="">Select Role</option>
+            <option value="USER">Client</option>
+            <option value="BROKER">Broker</option>
           </select>
+
+          {error && (
+            <p className="text-red-500 text-center text-sm">{error}</p>
+          )}
 
           <button
             type="submit"
-            className="bg-violet-700 hover:bg-violet-800 text-white py-3 rounded-lg transition"
+            disabled={isLoading}
+            className="bg-gradient-to-r from-violet-600 to-pink-500 text-white py-3 rounded-xl font-semibold hover:scale-105 transition"
           >
-            Sign Up
+            {isLoading ? "Signing up..." : "Sign Up"}
           </button>
 
         </form>
@@ -109,7 +102,5 @@ const Signup = () => {
       </div>
 
     </div>
-  );
-};
-
-export default Signup;
+  )
+}

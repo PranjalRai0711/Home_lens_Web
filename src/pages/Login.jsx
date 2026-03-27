@@ -1,50 +1,78 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
 
-  const handleLogin = () => {
-    window.location.href = "http://localhost:8080/oauth2/authorization/google";
-  };
+  const navigate = useNavigate();
+
+  useEffect(() => {
+
+    fetch("http://localhost:8080/currentuserdetails", {
+      credentials: "include"
+    })
+      .then(res => {
+
+        if (res.status === 404) {
+
+          // user authenticated via OAuth but not registered
+          navigate("/signup", {
+            state: { message: "Signup First" }
+          });
+
+          return null;
+        }
+
+        return res.json();
+
+      })
+      .then(user => {
+
+        if (!user) return;
+
+        // ✅ IMPORTANT FIX: mark manual login
+        localStorage.setItem("manualLogin", "true");
+
+        // store details for header
+        localStorage.setItem("username", user.name);
+        localStorage.setItem("role", user.role);
+
+        // redirect based on role
+        if (user.role === "BROKER") {
+          navigate("/seller-home");
+        } else {
+          navigate("/buyer-home");
+        }
+
+      })
+      .catch(err => {
+
+        console.error("Login error:", err);
+        navigate("/signup");
+
+      });
+
+  }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-200 font-primary">
 
-      <div className="bg-white shadow-xl rounded-lg p-10 w-[420px]">
+    <div className="min-h-screen flex items-center justify-center bg-gray-200">
 
-        {/* Title */}
-        <h2 className="text-3xl font-semibold text-center mb-6">
-          <span className="text-violet-700">Login</span> to HomeLens
+      <div className="bg-white shadow-xl rounded-lg p-10 text-center w-[420px]">
+
+        <h2 className="text-3xl font-semibold mb-6">
+          <span className="text-violet-700">Checking</span> Account
         </h2>
 
-        {/* Description */}
-        <p className="text-gray-600 text-center mb-8">
-          Access your account to manage properties and explore homes.
-        </p>
-
-        {/* Google Login */}
-        <button
-          onClick={handleLogin}
-          className="w-full bg-violet-700 hover:bg-violet-800 text-white py-3 rounded-lg transition font-medium"
-        >
-          Continue with Google
-        </button>
-
-        {/* Divider */}
-        <div className="flex items-center my-6">
-          <div className="flex-grow border-t"></div>
-          <span className="mx-4 text-gray-400 text-sm">OR</span>
-          <div className="flex-grow border-t"></div>
-        </div>
-
-        {/* Info */}
-        <p className="text-center text-gray-500 text-sm">
-          Only verified users can access property listings.
+        <p className="text-gray-600">
+          Please wait while we verify your account.
         </p>
 
       </div>
 
     </div>
+
   );
+
 };
 
 export default Login;

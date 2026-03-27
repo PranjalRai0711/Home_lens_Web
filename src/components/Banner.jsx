@@ -1,25 +1,37 @@
 import React from 'react';
-import Image from '../assets/img/house-banner.png'
-import Search from '../components/Search';
+import Image from '../assets/img/house-banner.png';
+// ❌ remove Search import
+// import Search from '../components/Search';
 
 const Banner = () => {
   return (
     <section className='h-full max-h-[640px] mb-8 xl:mb-24'>
+      
       <div className='flex flex-col lg:flex-row'>
+
         <div className='lg:ml-8 xl:ml-[135px] flex flex-col items-center lg:items-start text-center lg:text-left justify-center flex-1 px-4 lg:px-0'>
-          <h1 className='text-4xl lg:text-[58px] font-semibold leading-none mb-6'>
-            <span className='text-violet-700'>Rent</span>Your Dream House With Us.
+          
+          <h1 className='text-4xl lg:text-[58px] font-semibold leading-tight mb-6'>
+            <span className='text-violet-700'>Rent</span> Your Dream House With Us.
           </h1>
-          <p className='max-w-[480px] mb-8'>Discover modern and well-designed homes that offer comfort, convenience, and a peaceful lifestyle. Located in prime areas with easy access to daily essentials, our properties provide the perfect space for families and individuals looking for quality living. Choose a home that truly matches your needs and lifestyle.</p>
+
+          <p className='max-w-[480px] mb-8 text-gray-600'>
+            Discover modern and well-designed homes that offer comfort, convenience, and a peaceful lifestyle.
+          </p>
+
         </div>
-        {}
+
+        {/* Image */}
         <div className='hidden flex-1 lg:flex justify-end items-end'>
-          <img src={Image} alt=''/>
+          <img src={Image} alt='' className='max-w-[500px]' />
         </div>
+
       </div>
-      <Search />
+
+      {/* ❌ COMPLETELY REMOVED SEARCH */}
+
     </section>
-  )
+  );
 };
 
 export default Banner;

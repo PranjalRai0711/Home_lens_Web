@@ -19,9 +19,27 @@ export const getProperties = async (city) => {
   return res.json();
 };
 
-// get single property
+export const searchProperty = async (city, price, type) => {
+
+  const res = await fetch(
+    `${API}/searchproperty?city=${city}&price=${price}&type=${type}`,
+    {
+      credentials: "include"   // ✅ IMPORTANT
+    }
+  );
+
+  return res.json();
+};
+
 export const getProperty = async (id) => {
-  const res = await fetch(`${API}/viewproperty/${id}`);
+  const res = await fetch(`${API}/viewproperty/${id}`, {
+    credentials: "include"
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch property");
+  }
+
   return res.json();
 };
 
@@ -36,7 +54,7 @@ export const getWishlist = async () => {
 
 // broker properties
 export const getMyProperties = async () => {
-  const res = await fetch(`${API}/viewpostedjobs`, {
+  const res = await fetch(`${API}/viewpostedproperties`, {
     credentials: "include"
   });
 
@@ -53,3 +71,24 @@ export const addProperty = async (formData) => {
 
   return res.text();
 };
+
+// ✅ update property
+export const updateProperty = async (id, formData) => {
+  const res = await fetch(`${API}/updateproperty/${id}`, {
+    method: "PUT",
+    body: formData,
+    credentials: "include"
+  });
+
+  return res.text();
+};
+
+export const addToWishlist = async (propid) => {
+  const res = await fetch(`${API}/addtowishlist/${propid}`, {
+    method: "POST",
+    credentials: "include"
+  });
+
+  return res.text();
+};
+

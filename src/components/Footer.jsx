@@ -1,95 +1,102 @@
 import React from "react";
 import { FaLocationArrow, FaMobileAlt, FaEnvelope } from "react-icons/fa";
-import { Link } from "react-router-dom"; // <-- Optional if using React Router
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-white border-t-4 border-violet-500">
-      {/* top section */}
-      <div className="max-w-[1200px] mx-auto px-4 py-14 md:py-20 flex flex-wrap md:flex-nowrap gap-10 md:gap-16 justify-between">
+    <footer className="w-full relative bg-gradient-to-br from-violet-100 via-white to-pink-100 overflow-hidden">
+
+      {/* Glow Effects */}
+      <div className="absolute top-[-80px] left-[-80px] w-[250px] h-[250px] bg-pink-300 rounded-full blur-[120px] opacity-40 animate-pulse"></div>
+      <div className="absolute bottom-[-80px] right-[-80px] w-[250px] h-[250px] bg-violet-400 rounded-full blur-[120px] opacity-40 animate-pulse"></div>
+
+      {/* MAIN CONTENT */}
+      <div className="relative max-w-[1200px] mx-auto px-6 py-16 grid md:grid-cols-4 gap-10 text-gray-700">
 
         {/* About */}
-        <div className="w-full md:w-auto flex-1">
-          <div className="mb-4 text-xl md:text-2xl font-semibold text-violet-600 inline-block transition-all duration-200 hover:-translate-y-1 hover:underline">
+        <div className="animate-fadeUp">
+          <h2 className="text-2xl font-bold mb-4 text-violet-700">
             About
-          </div>
-          <div className="text-base text-black/60 leading-relaxed">
-          Thank you for visiting our website! We are dedicated to connecting tenants with verified property owners to ensure comfort, safety, and transparency.
-          Browse a wide range of rental options designed to fit your lifestyle and budget, and let us help you find the perfect home.
-          </div>
+          </h2>
+          <p className="text-sm leading-relaxed text-gray-600">
+            We connect tenants with verified property owners to ensure comfort,
+            safety, and transparency. Discover homes tailored to your lifestyle.
+          </p>
         </div>
 
         {/* Contact */}
-        <div className="w-full md:w-auto flex-1">
-          <div className="mb-4 text-xl md:text-2xl font-semibold text-violet-600 inline-block transition-all duration-200 hover:-translate-y-1 hover:underline">
+        <div className="animate-fadeUp delay-100">
+          <h2 className="text-2xl font-bold mb-4 text-violet-700">
             Contact
-          </div>
+          </h2>
 
-          <div className="flex items-start gap-3 mb-4">
+          <div className="flex items-start gap-3 mb-4 hover:translate-x-1 transition">
             <FaLocationArrow className="mt-1 text-violet-600" />
-            <div className="text-base text-black/60 leading-relaxed">
-              Jhunsi, Prayagraj,
-              <br />
-              Uttar Pradesh-211019
-            </div>
+            <span className="text-sm text-gray-600">
+              Jhunsi, Prayagraj,<br />Uttar Pradesh-211019
+            </span>
           </div>
 
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-3 mb-4 hover:translate-x-1 transition">
             <FaMobileAlt className="text-violet-600" />
-            <div className="text-base text-black/60">+91XXXXXXXXXX</div>
+            <span className="text-sm text-gray-600">+91XXXXXXXXXX</span>
           </div>
 
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-3 hover:translate-x-1 transition">
             <FaEnvelope className="text-violet-600" />
-            <div className="text-base text-black/60">abc@gmail.com</div>
+            <span className="text-sm text-gray-600">abc@gmail.com</span>
           </div>
         </div>
 
-        {/* Location */}
-        <div className="w-full md:w-auto flex-1">
-          <div className="mb-4 text-xl md:text-2xl font-semibold text-violet-600 inline-block transition-all duration-200 hover:-translate-y-1 hover:underline">
-            Location
-          </div>
-          <div className="space-y-1 text-base text-black/60">
-            <div>Mumbai</div>
-            <div>Delhi</div>
-            <div>Prayagraj</div>
-            <div>Lucknow</div>
-            <div>Pune</div>
+        {/* Locations */}
+        <div className="animate-fadeUp delay-200">
+          <h2 className="text-2xl font-bold mb-4 text-violet-700">
+            Locations
+          </h2>
+
+          <div className="space-y-2 text-sm">
+            {["Mumbai", "Delhi", "Prayagraj", "Lucknow", "Pune"].map((city, i) => (
+              <div
+                key={i}
+                className="cursor-pointer hover:text-violet-600 hover:translate-x-1 transition"
+              >
+                {city}
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Pages */}
-        <div className="w-full md:w-auto flex-1">
-          <div className="mb-4 text-xl md:text-2xl font-semibold text-violet-600 inline-block transition-all duration-200 hover:-translate-y-1 hover:underline">
+        <div className="animate-fadeUp delay-300">
+          <h2 className="text-2xl font-bold mb-4 text-violet-700">
             Pages
-          </div>
-          <div className="space-y-2 text-base text-black/60">
-            <a href="/" className="block cursor-pointer hover:text-violet-600 hover:underline">
-              Home
-            </a>
-            <a href="/about" className="block cursor-pointer hover:text-violet-600 hover:underline">
-              About
-            </a>
-            <a href="/privacy" className="block cursor-pointer hover:text-violet-600 hover:underline">
-              Privacy Policy
-            </a>
-            <a href="/terms" className="block cursor-pointer hover:text-violet-600 hover:underline">
-              Terms & Conditions
-            </a>
-            <a href="/contact" className="block cursor-pointer hover:text-violet-600 hover:underline">
-              Contact Us
-            </a>
+          </h2>
+
+          <div className="space-y-2 text-sm">
+            {[
+              { name: "Home", link: "/" },
+              { name: "About", link: "/about" },
+              { name: "Privacy Policy", link: "/privacy" },
+              { name: "Terms & Conditions", link: "/terms" },
+              { name: "Contact Us", link: "/contact" }
+            ].map((item, i) => (
+              <a
+                key={i}
+                href={item.link}
+                className="block hover:text-violet-600 hover:translate-x-1 transition"
+              >
+                {item.name}
+              </a>
+            ))}
           </div>
         </div>
+
       </div>
 
-      {/* bottom bar */}
-      <div className="bg-gradient-to-r from-violet-500 to-violet-700">
-        <div className="max-w-[1200px] mx-auto px-4 py-5 text-center text-white font-semibold text-sm md:text-lg tracking-wide">
-          © 2025 YourWebsiteName — All Rights Reserved.
-        </div>
+      {/* BOTTOM BAR */}
+      <div className="bg-gradient-to-r from-violet-600 to-pink-500 text-white text-center py-4 text-sm font-medium tracking-wide">
+        © {new Date().getFullYear()} Homelens — All Rights Reserved.
       </div>
+
     </footer>
   );
 };
